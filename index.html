@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do households living hand to mouth feel monetary policy more?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- PROTOTYPE of the page; Person 1 integrates it, Person 4 replaces the texts. -->
+  <h1>Do countries with more hand-to-mouth households react more strongly to interest rate cuts?</h1>
+  <p class="lead">[Placeholder: one-sentence summary of the paper in plain language]</p>
+
+  <h2>Countries with more hand-to-mouth households respond more strongly</h2>
+  <p>[Placeholder: short explanation of the chart.]</p>
+
+  <div class="card">
+    <div class="layout">
+      <div class="chart-wrap">
+        <svg id="scatter" viewBox="0 0 640 430" role="img"
+             aria-label="Scatter plot of the peak output response against the share of hand-to-mouth households for 18 euro area countries"></svg>
+        <div id="tooltip" hidden></div>
+        <p class="note">Each dot is a euro area country. Click a dot or a name to remove a country and watch the
+          line and the table change. The dashed grey line shows the fit with all 18 countries.</p>
+      </div>
+      <div class="controls">
+        <h3>Countries shown</h3>
+        <div class="btn-row">
+          <button type="button" id="select-all">All</button>
+          <button type="button" id="select-none">None</button>
+        </div>
+        <div id="country-list"></div>
+        <label class="baseline-opt">
+          <input type="checkbox" id="show-baseline" checked> Show fit with all countries
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <h2>What the numbers say</h2>
+  <div class="card">
+    <p id="readout"></p>
+    <table class="reg">
+      <thead>
+        <tr><th></th><th>Selected countries</th><th>All 18 countries</th></tr>
+      </thead>
+      <tbody id="reg-table-body"></tbody>
+    </table>
+    <p class="note">Dependent variable: peak of the output response to an expansionary monetary policy
+      shock, estimated country by country with local projections and a high-frequency instrument.
+      Classical OLS standard errors. * p&lt;0.1, ** p&lt;0.05, *** p&lt;0.01. The estimates for all 18 countries
+      reproduce Table 1, column 1 and Figure 5a of Almgren, Gallegos, Kramer and Lima (2022) (&rho; = 0.78,
+      t = 5.04). The slope and standard errors are our own additions. The peaks are noisy estimates and this
+      relationship should not be read as causal.</p>
+  </div>
+
+  <h2>The response builds up slowly and is stronger where more households live hand to mouth</h2>
+  <p>[Placeholder: short explanation of the chart.]</p>
+
+  <div class="card">
+    <fieldset class="mode-switch">
+      <legend class="sr-only">What to show</legend>
+      <label><input type="radio" name="irf-mode" value="groups" checked> High vs. low HtM countries</label>
+      <label><input type="radio" name="irf-mode" value="countries"> Individual countries</label>
+    </fieldset>
+    <div class="layout">
+      <div class="chart-wrap">
+        <div id="irf-legend" class="legend"></div>
+        <svg id="irf-chart" class="line-chart" viewBox="0 0 640 400" role="img"
+             aria-label="Impulse responses of output to an expansionary monetary policy shock over 36 months"></svg>
+        <div id="irf-tooltip" class="tooltip" hidden></div>
+        <p class="note">Output response (%) to an expansionary monetary policy shock. Circles mark each peak.
+          Move the mouse over the chart to read the values.</p>
+      </div>
+      <div class="controls">
+        <h3>Countries</h3>
+        <p class="note">Choose "Individual countries" to compare countries. In the group view only the
+          euro area can be added as a reference.</p>
+        <div class="btn-row">
+          <button type="button" id="irf-clear">Clear</button>
+        </div>
+        <div id="irf-country-list" class="country-list"></div>
+      </div>
+    </div>
+    <p id="irf-group-note" class="note" hidden></p>
+  </div>
+
+  <div class="card">
+    <p id="irf-readout"></p>
+    <table class="reg">
+      <thead>
+        <tr><th></th><th>Peak (%)</th><th>Month of peak</th><th>HtM share</th></tr>
+      </thead>
+      <tbody id="irf-peaks-body"></tbody>
+    </table>
+    <p class="note">The group lines are simple averages of the country responses, so their peaks differ from the
+      average of the country peaks. Responses are estimated country by country with local projections and a
+      high-frequency instrument (Almgren, Gallegos, Kramer and Lima, 2022). The split at the median of the HtM share is
+      our own illustration, similar in spirit to the paper's comparison of high and low HtM countries.</p>
+  </div>
+
+</div>
+<script src="data.js"></script>
+<script src="irfs.js"></script>
+<script src="chart1.js"></script>
+<script src="chart2.js"></script>
+</body>
+</html>
