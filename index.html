@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Do households living hand to mouth feel monetary policy more?</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css"> 
+  
+  <script defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+  
 </head>
 <body>
 <div class="page">
@@ -100,7 +105,275 @@
       high-frequency instrument (Almgren, Gallegos, Kramer and Lima, 2022). The split at the median of the HtM share is
       our own illustration, similar in spirit to the paper's comparison of high and low HtM countries.</p>
   </div>
+<!-- ==========================================
+     EXAM-STYLE QUESTIONS
+     ========================================== -->
 
+<section class="exam-questions">
+
+  <h2>Exam-Style Questions</h2>
+
+  <p>
+    Test your understanding of the paper and its empirical
+    methodology. Try answering each question before
+    revealing the solution.
+  </p>
+
+
+  <!-- QUESTION 1 -->
+
+  <div class="card exam-card">
+
+    <h3>Question 1</h3>
+
+    <p>
+      What do you think is the likely sign of the causal
+      effect of the share of HtM households on the peak
+      output response following an expansionary monetary
+      policy shock? Why?
+    </p>
+
+    <details class="solution">
+
+      <summary>
+        <span class="show-text">Show Solution</span>
+        <span class="hide-text">Hide Solution</span>
+      </summary>
+
+      <div class="solution-content">
+
+        <p>
+          We expect a <strong>positive causal effect</strong>.
+          HtM households have limited liquid wealth and a
+          high marginal propensity to consume (MPC).
+          Following an expansionary monetary policy shock,
+          higher employment and labour income translate
+          into a relatively large increase in consumption
+          among HtM households. Consequently, economies
+          with a higher share of HtM households experience
+          a stronger increase in aggregate demand,
+          amplifying the peak output response.
+        </p>
+
+      </div>
+
+    </details>
+
+  </div>
+
+
+  <!-- QUESTION 2 -->
+
+  <div class="card exam-card">
+
+    <h3>Question 2</h3>
+
+    <p>
+      We are worried about bias in the results. In our
+      analysis of the paper, we have identified outright
+      homeownership (HO) as a potential omitted variable,
+      as it could affect both the HtM share and the
+      output response. What sign would you expect for
+      the correlation between HO and the HtM share?
+      How would you expect HO to affect the output
+      response to an expansionary monetary shock,
+      holding the HtM share constant?
+    </p>
+
+    <p>
+      Consequently, would omitting HO lead to an upward
+      or downward bias in the estimated coefficient on
+      the HtM share? Use the omitted variable bias formula
+      for your answer.
+    </p>
+
+    <details class="solution">
+
+      <summary>
+        <span class="show-text">Show Solution</span>
+        <span class="hide-text">Hide Solution</span>
+      </summary>
+
+      <div class="solution-content">
+
+        <p>
+          We expect a <strong>positive correlation</strong>
+          between outright homeownership (HO) and the HtM
+          share, as households may hold a substantial
+          fraction of their wealth in illiquid housing
+          while having limited liquid assets.
+        </p>
+
+        <p>
+          Holding the HtM share constant, we expect HO
+          to have a <strong>negative effect</strong> on
+          the peak output response. Outright homeowners
+          have no outstanding mortgage and therefore do
+          not benefit directly from lower mortgage
+          payments following an expansionary monetary
+          policy shock. This weakens the mortgage
+          cash-flow channel.
+        </p>
+
+        <p>
+          Using the omitted variable bias formula,
+        </p>
+
+        <div class="exam-formula">
+          \[
+          \operatorname{Bias}(\hat{\beta}_{HtM})
+          =
+          \underbrace{\beta_{HO}}_{\lt 0}
+          \cdot
+          \frac{
+            \underbrace{\operatorname{Cov}(HtM,HO)}_{\gt 0}
+          }{
+            \underbrace{\operatorname{Var}(HtM)}_{\gt 0}
+          }
+          \lt 0.
+          \]
+        </div>
+
+        <p>
+          Consequently, omitting HO leads to a
+          <strong>downward bias</strong> under these
+          assumptions, causing us to underestimate the
+          positive causal effect of the HtM share on
+          the peak output response.
+        </p>
+
+        <p class="exam-note">
+          <strong>Note:</strong> Alternative answers are
+          equally valid, provided that the assumed signs
+          are economically well justified and the
+          resulting direction of the omitted variable
+          bias is correctly derived.
+        </p>
+
+      </div>
+
+    </details>
+
+  </div>
+
+
+  <!-- QUESTION 3 -->
+
+  <div class="card exam-card">
+
+    <h3>Question 3</h3>
+
+    <p>
+      Almgren et al. (2022) are also concerned about
+      omitted variable bias when estimating the effect
+      of monetary policy changes on output. For example,
+      the European Central Bank (ECB) may receive news
+      about weaker euro-area demand and respond by
+      cutting interest rates. However, weaker demand
+      itself also reduces output in the short run.
+    </p>
+
+    <p>
+      To address this issue, the authors employ an
+      instrumental variable (IV) approach. Specifically,
+      they use changes in overnight indexed swap (OIS)
+      rates within narrow time windows around ECB
+      monetary policy announcements as an instrument
+      for the policy rate. The changes are intended
+      to capture the unexpected component of the
+      monetary policy announcements.
+    </p>
+
+    <p>
+      The authors report a first-stage F-statistic of
+      <strong>17.42</strong>.
+    </p>
+
+    <ol type="a">
+
+      <li>
+        What are the two conditions that a valid
+        instrument must satisfy? In the case of this
+        paper, do you believe these conditions are
+        likely to hold and why?
+      </li>
+
+      <li>
+        Based on the reported first-stage F-statistic,
+        would you be concerned about a weak instrument?
+        Why?
+      </li>
+
+    </ol>
+
+    <details class="solution">
+
+      <summary>
+        <span class="show-text">Show Solution</span>
+        <span class="hide-text">Hide Solution</span>
+      </summary>
+
+      <div class="solution-content">
+
+        <p>
+          <strong>a)</strong> A valid instrument must
+          satisfy two conditions.
+        </p>
+
+        <ul>
+
+          <li>
+            <strong>Relevance:</strong> The instrument
+            must explain variation in the endogenous
+            explanatory variable, conditional on the
+            controls. In this case, changes in OIS rates
+            around ECB monetary policy announcements
+            should explain variation in the policy rate,
+            as they capture unexpected monetary policy
+            decisions. The reported first-stage
+            F-statistic of 17.42 provides some empirical
+            evidence supporting instrument relevance.
+          </li>
+
+          <li>
+            <strong>Exogeneity:</strong> The instrument
+            must be uncorrelated with the structural
+            error term. The narrow time windows reduce
+            the likelihood that unrelated macroeconomic
+            news affects OIS rates. However, ECB
+            announcements may also reveal information
+            about the economic outlook, affecting output
+            independently of the policy rate. This
+            central bank information effect represents
+            a potential violation of exogeneity.
+          </li>
+
+        </ul>
+
+        <p>
+          <strong>b)</strong> The reported first-stage
+          F-statistic of <strong>17.42</strong> exceeds
+          the traditional rule-of-thumb threshold of 10.
+          However, Lee et al. (2022) show that the
+          traditional threshold does not guarantee
+          reliable statistical inference. Under their
+          framework, an F-statistic exceeding
+          <strong>104.7</strong> is required to justify
+          conventional 5% hypothesis testing using the
+          usual critical values of &plusmn;1.96.
+          Since 17.42 &lt; 104.7, concerns about the
+          reliability of conventional inference remain.
+        </p>
+
+      </div>
+
+    </details>
+
+  </div>
+
+</section>
+
+<!-- END OF EXAM-STYLE QUESTIONS -->
 </div>
 <script src="data.js"></script>
 <script src="irfs.js"></script>
