@@ -16,10 +16,32 @@
 
   <!-- PROTOTYPE of the page; Person 1 integrates it, Person 4 replaces the texts. -->
   <h1>Do countries with more hand-to-mouth households react more strongly to interest rate cuts?</h1>
-  <p class="lead">[Placeholder: one-sentence summary of the paper in plain language]</p>
+   <p class="lead">One ECB interest rate applies to the whole euro area, but the same decision does not move every
+    economy by the same amount. A 2022 study links this difference to how many households have little cash to
+    fall back on.</p>
+
+<div class="card summary-box">
+    <h2 style="margin-top:0">The paper in brief</h2>
+    <p>The European Central Bank (ECB) sets one interest rate for the whole euro area, yet the same decision does not
+      move every economy equally. Almgren, Gallegos, Kramer and Lima (2022) ask whether output reacts more strongly
+      in countries with more hand-to-mouth (HtM) households: households with little easily accessible savings, who
+      tend to spend extra income quickly. The authors estimate how output in each country responded to unexpected
+      ECB decisions between 2000 and 2012. They then compare these responses with the share of HtM households in
+      18 countries. Output reacted more where more households live hand to mouth (correlation 0.78). The authors read
+      this as amplification through cash-poor households. It is a comparison across countries, so other differences
+      between countries may also play a role.</p>
+  </div>
 
   <h2>Countries with more hand-to-mouth households respond more strongly</h2>
-  <p>[Placeholder: short explanation of the chart.]</p>
+   <p>The horizontal axis shows the share of households living hand to mouth: those whose easily accessible savings
+    are worth less than about half a month of income. This includes "wealthy" households that own a home or other
+    illiquid assets but hold little cash, and "poor" ones without such assets. The paper finds that the link comes
+    mainly from the wealthy group (its Figure 7); this page does not show that split. The vertical axis shows the peak
+    response: the highest point of a country's output response after an unexpected expansionary ECB decision, in per
+    cent. The solid line is the ordinary least squares (OLS) line through the selected countries. Try removing Latvia
+    and Greece, the two highest HtM shares: the line still slopes upwards, but the correlation is weaker
+    (0.67).</p>
+
 
   <div class="card">
     <div class="layout">
@@ -62,8 +84,14 @@
   </div>
 
   <h2>The response builds up slowly and is stronger where more households live hand to mouth</h2>
-  <p>[Placeholder: short explanation of the chart.]</p>
-
+  <p>Each line shows the estimated percentage response of output to an unexpected expansionary ECB decision over the
+    following 36 months. The shock is one standard deviation of the authors' surprise measure, not a fixed cut in
+    percentage points. Little happens at first; the response then builds up and peaks after about 27 months in the
+    euro area and in both group averages. By default, countries are split at the median HtM share into two groups of
+    nine: thin lines are single countries, thick lines are group averages, and the red (high HtM) line rises higher
+    than the blue (low HtM) one. With exactly one country selected, shaded areas show one and two standard errors;
+    where they include zero, the data cannot rule out that there was no response.</p>
+  
   <div class="card">
     <fieldset class="mode-switch">
       <legend class="sr-only">What to show</legend>
@@ -375,6 +403,23 @@
 
 <!-- END OF EXAM-STYLE QUESTIONS -->
 </div>
+
+<section class="data-notes">
+  <h2>Data and sources</h2>
+  <div class="card">
+    <ul class="sources">
+      <li>Almgren, M., Gallegos, J.-E., Kramer, J. and Lima, R. (2022). Monetary Policy and Liquidity Constraints:
+        Evidence from the Euro Area. <em>American Economic Journal: Macroeconomics</em>, 14(4), 309&ndash;340.
+        <a href="https://doi.org/10.1257/mac.20200096">doi.org/10.1257/mac.20200096</a></li>
+      <li>Almgren, M., Gallegos, J.-E., Kramer, J. and Lima, R. (2022). Replication data for: Monetary Policy and
+        Liquidity Constraints: Evidence from the Euro Area. openICPSR.
+        <a href="https://doi.org/10.3886/E140201V1">doi.org/10.3886/E140201V1</a></li>
+      <li>Kaplan, G., Violante, G. L. and Weidner, J. (2014). The Wealthy Hand-to-Mouth. <em>Brookings Papers on
+        Economic Activity</em>, 45(1), 77&ndash;138. (Definition of hand-to-mouth households.)</li>
+      <li>Lee, D. S., McCrary, J., Moreira, M. J. and Porter, J. (2022). Valid t-ratio Inference for IV.
+        <em>American Economic Review</em>. (Used in exam question 3.)</li>
+    </ul>
+   </div>
 <script src="data.js"></script>
 <script src="irfs.js"></script>
 <script src="chart1.js"></script>
