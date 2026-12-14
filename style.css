@@ -69,3 +69,209 @@ svg.line-chart { width: 100%; height: auto; display: block; }
 .legend-item { display: inline-flex; align-items: center; gap: 6px; }
 .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
 .country-check input:disabled + * , .country-check:has(input:disabled) { color: var(--off); cursor: default; }
+
+/* ==========================================
+   EXAM-STYLE QUESTIONS
+   ========================================== */
+
+.exam-questions {
+    margin-top: 48px;
+    margin-bottom: 48px;
+}
+
+.exam-questions .exam-card {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.exam-questions h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.exam-questions p {
+    line-height: 1.7;
+}
+
+.exam-questions li {
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.exam-questions ol,
+.exam-questions ul {
+    padding-left: 24px;
+}
+
+
+/* ==========================================
+   SHOW SOLUTION BUTTON
+   ========================================== */
+
+.exam-questions .solution {
+    margin-top: 22px;
+}
+
+.exam-questions .solution summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: #1e3a5f;
+    color: #ffffff;
+
+    padding: 11px 20px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+
+/* Remove default browser arrow */
+
+.exam-questions .solution summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* Hover effect */
+
+.exam-questions .solution summary:hover {
+    background-color: #315985;
+    transform: translateY(-1px);
+}
+
+
+/* Click effect */
+
+.exam-questions .solution summary:active {
+    transform: translateY(0);
+}
+
+
+/* Keyboard accessibility */
+
+.exam-questions .solution summary:focus-visible {
+    outline: 3px solid #6b9bd2;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   PLUS AND MINUS SYMBOLS
+   ========================================== */
+
+.exam-questions .solution summary::before {
+    content: "+";
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.exam-questions .solution[open] summary::before {
+    content: "−";
+}
+
+
+/* ==========================================
+   CHANGE BUTTON TEXT
+   ========================================== */
+
+.exam-questions .solution .hide-text {
+    display: none;
+}
+
+.exam-questions .solution[open] .show-text {
+    display: none;
+}
+
+.exam-questions .solution[open] .hide-text {
+    display: inline;
+}
+
+
+/* ==========================================
+   SOLUTION BOX
+   ========================================== */
+
+.exam-questions .solution-content {
+    margin-top: 20px;
+    padding: 20px 24px;
+
+    background-color: #f3f6fa;
+    border-left: 4px solid #1e3a5f;
+    border-radius: 6px;
+
+    color: #243447;
+    line-height: 1.7;
+}
+
+.exam-questions .solution-content p:first-child {
+    margin-top: 0;
+}
+
+.exam-questions .solution-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   MATHEMATICAL FORMULA
+   ========================================== */
+
+.exam-questions .exam-formula {
+    text-align: center;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 12px 0;
+    margin: 10px 0;
+}
+
+
+/* ==========================================
+   ADDITIONAL NOTE IN QUESTION 2
+   ========================================== */
+
+.exam-questions .exam-note {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #d4dce6;
+
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #526477;
+}
+
+
+/* ==========================================
+   MOBILE DEVICES
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .exam-questions .solution-content {
+        padding: 15px;
+    }
+
+    .exam-questions .exam-formula {
+        font-size: 0.85rem;
+    }
+
+    .exam-questions .solution summary {
+        padding: 10px 16px;
+    }
+
+}
