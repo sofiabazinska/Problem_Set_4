@@ -16,11 +16,11 @@
 
   <!-- PROTOTYPE of the page; Person 1 integrates it, Person 4 replaces the texts. -->
   <h1>Do countries with more hand-to-mouth households react more strongly to interest rate cuts?</h1>
-   <p class="lead">One ECB interest rate applies to the whole euro area, but the same decision does not move every
+  <p class="lead">One ECB interest rate applies to the whole euro area, but the same decision does not move every
     economy by the same amount. A 2022 study links this difference to how many households have little cash to
     fall back on.</p>
 
-<div class="card summary-box">
+  <div class="card summary-box">
     <h2 style="margin-top:0">The paper in brief</h2>
     <p>The European Central Bank (ECB) sets one interest rate for the whole euro area, yet the same decision does not
       move every economy equally. Almgren, Gallegos, Kramer and Lima (2022) ask whether output reacts more strongly
@@ -32,8 +32,8 @@
       between countries may also play a role.</p>
   </div>
 
-  <h2>Countries with more hand-to-mouth households respond more strongly</h2>
-   <p>The horizontal axis shows the share of households living hand to mouth: those whose easily accessible savings
+  <h2>Countries with more hand-to-mouth households show stronger responses</h2>
+  <p>The horizontal axis shows the share of households living hand to mouth: those whose easily accessible savings
     are worth less than about half a month of income. This includes "wealthy" households that own a home or other
     illiquid assets but hold little cash, and "poor" ones without such assets. The paper finds that the link comes
     mainly from the wealthy group (its Figure 7); this page does not show that split. The vertical axis shows the peak
@@ -41,7 +41,6 @@
     cent. The solid line is the ordinary least squares (OLS) line through the selected countries. Try removing Latvia
     and Greece, the two highest HtM shares: the line still slopes upwards, but the correlation is weaker
     (0.67).</p>
-
 
   <div class="card">
     <div class="layout">
@@ -66,7 +65,13 @@
     </div>
   </div>
 
-  <h2>What the numbers say</h2>
+  <h2>The numbers behind the line</h2>
+  <p>The table is recalculated for the countries you keep. Only this last step is redone; the country responses are
+    taken from the authors' replication package and are not re-estimated. The slope is the average difference in peak
+    response for a one-unit (100-point) difference in the HtM share; the sentence below the table converts it to 10
+    percentage points. &rho; is the correlation, R&sup2; is the share of the variation in peaks that the line accounts
+    for, and the t-statistic and p-value test whether the slope could be zero. A small p-value does not show that HtM
+    shares cause stronger responses, and it does not say how large the difference is economically.</p>
   <div class="card">
     <p id="readout"></p>
     <table class="reg">
@@ -83,7 +88,7 @@
       relationship should not be read as causal.</p>
   </div>
 
-  <h2>The response builds up slowly and is stronger where more households live hand to mouth</h2>
+  <h2>Output responds slowly, and more strongly where more households live hand to mouth</h2>
   <p>Each line shows the estimated percentage response of output to an unexpected expansionary ECB decision over the
     following 36 months. The shock is one standard deviation of the authors' surprise measure, not a fixed cut in
     percentage points. Little happens at first; the response then builds up and peaks after about 27 months in the
@@ -91,7 +96,7 @@
     nine: thin lines are single countries, thick lines are group averages, and the red (high HtM) line rises higher
     than the blue (low HtM) one. With exactly one country selected, shaded areas show one and two standard errors;
     where they include zero, the data cannot rule out that there was no response.</p>
-  
+
   <div class="card">
     <fieldset class="mode-switch">
       <legend class="sr-only">What to show</legend>
@@ -133,13 +138,36 @@
       high-frequency instrument (Almgren, Gallegos, Kramer and Lima, 2022). The split at the median of the HtM share is
       our own illustration, similar in spirit to the paper's comparison of high and low HtM countries.</p>
   </div>
+<h2>What these results can and cannot tell us</h2>
+  <div class="card limitations">
+    <ul>
+      <li><strong>Association, not proven cause.</strong> Countries with many HtM households also differ in housing
+        markets, labour market rules and income. If such a difference affects both the HtM share and the strength of
+        the response, it biases the slope (omitted variable bias). The authors add 13 other country characteristics one
+        at a time, including home ownership, mortgages, trade and the size of the services sector, and the link
+        remains. Characteristics they could not measure may still matter.</li>
+      <li><strong>Only 18 countries.</strong> With so few observations, single countries can move the result. Try
+        removing some of them.</li>
+      <li><strong>Estimates are treated as exact.</strong> Both the peaks and the HtM shares are estimated. The table
+        takes them as given and weights every country equally, although some peaks are estimated more precisely than
+        others.</li>
+      <li><strong>HtM is a proxy.</strong> Surveys do not observe how much of extra income a household would spend, so
+        the paper uses savings relative to income, measured in one survey wave. Four other proxies give a similar
+        picture in the paper.</li>
+      <li><strong>Identification and period.</strong> The country responses assume that interest rate swaps move in the
+        narrow window around an ECB announcement only because of the surprise. This cannot be tested directly (see
+        question 3). The data end in 2012, when interest rates reached zero, and the paper does not test directly why
+        responses differ.</li>
+    </ul>
+  </div>
+
 <!-- ==========================================
      EXAM-STYLE QUESTIONS
      ========================================== -->
 
 <section class="exam-questions">
 
-  <h2>Exam-Style Questions</h2>
+  <h2>Test yourself: exam-style questions</h2>
 
   <p>
     Test your understanding of the paper and its empirical
@@ -402,7 +430,6 @@
 </section>
 
 <!-- END OF EXAM-STYLE QUESTIONS -->
-</div>
 
 <section class="data-notes">
   <h2>Data and sources</h2>
@@ -419,7 +446,10 @@
       <li>Lee, D. S., McCrary, J., Moreira, M. J. and Porter, J. (2022). Valid t-ratio Inference for IV.
         <em>American Economic Review</em>. (Used in exam question 3.)</li>
     </ul>
-   </div>
+    <!-- Credits line (team name or real names) to be agreed by all four group members before publishing. -->
+  </div>
+</section>
+</div>
 <script src="data.js"></script>
 <script src="irfs.js"></script>
 <script src="chart1.js"></script>
